@@ -13,6 +13,7 @@
         <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                 <tr>
+                    <th scope="col" class="px-6 py-3 text-gray-700 font-black">Product ID</th>
                     <th scope="col" class="px-6 py-3 text-gray-700 font-black">Product name</th>
                     <th scope="col" class="px-6 py-3 text-gray-700 font-black">Price</th>
                     <th scope="col" class="px-6 py-3 text-gray-700 font-black">Promo</th>
@@ -25,6 +26,7 @@
             <tbody>
                 @foreach ($products as $product)
                     <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                         <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap dark:text-white">{{ $product->product_id }}</th>
                         <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap dark:text-white">{{ $product->productname }}</th>
                         <td class="px-6 py-4">{{ $product->price }}</td>
                         <td class="px-6 py-4">{{ $product->promos }}</td>
@@ -51,6 +53,7 @@
     <x-modal wire:model.defer="add_modal">
         <x-card title="Add Products">
             <div class="space-y-3">
+                  <x-input label="Product ID" placeholder="" wire:model="product_id" />
                 <x-input label="Product Name" placeholder="" wire:model="productname" />
                 <x-input label="Price" wire:model="price" placeholder="" />
                 <x-checkbox id="promo-checkbox" label="Promo?" wire:model.defer="promos" />
@@ -71,6 +74,7 @@
     <x-modal wire:model.defer="edit_modal">
         <x-card title="Edit Products">
             <div class="space-y-3">
+                 <x-input label="Product ID" placeholder="" wire:model="product_id" />
                 <x-input label="Product Name" placeholder="" wire:model="productname" />
                 <x-input label="Price" wire:model="price" placeholder="" />
                 <x-checkbox id="promo-checkbox-edit" label="Promo?" wire:model.defer="promos" />

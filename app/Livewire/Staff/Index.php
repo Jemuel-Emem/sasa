@@ -1,0 +1,191 @@
+<?php
+
+namespace App\Livewire\Staff;
+use App\Models\products as Product;
+use WireUi\Traits\Actions;
+use Livewire\Component;
+
+class Index extends Component
+{
+    use Actions;
+    public $products;
+    public $category = 'All items';
+    public $currentOrder = [];
+    public $cashAmount;
+    public $total, $change;
+    public $reciept_modal = false;
+
+    public $search = '';
+
+    public function mount()
+    {
+        $this->products = Product::all();
+        $this->cashAmount = 0;
+        $this->total = 0;
+    }
+
+
+
+    public function pay()
+    {
+
+        $this->change = $this->cashAmount - $this->total;
+
+        if ($this->cashAmount < $this->total) {
+            $this->notification()->error(
+                $title = 'Payment Error',
+                $description = 'Cash amount is less than total amount. Please enter correct amount.'
+            );
+        } else {
+            $this->reciept_modal = true;
+        }
+    }
+
+
+
+    public function paynow()
+{
+
+    foreach ($this->currentOrder as $orderItem) {
+        $product = Product::find($orderItem['id']);
+
+        if ($product && $product->stocks < $orderItem['quantity']) {
+            $this->notification()->error(
+                $title = 'Stock Error',
+                $description = "The product {$product->productname} does not have enough stock."
+            );
+            return;
+        }
+    }
+
+
+    foreach ($this->currentOrder as $orderItem) {
+        $product = Product::find($orderItem['id']);
+
+        if ($product) {
+            $product->stocks -= $orderItem['quantity'];
+            $product->save();
+        }
+    }
+
+
+    \App\Models\Sale::create([
+        'productlist' => json_encode($this->currentOrder),
+        'totalorder' => $this->total,
+    ]);
+
+
+    $this->clearOrder();
+    $this->reciept_modal = false;
+
+    $this->notification()->success(
+        $title = 'Payment Successful',
+        $description = 'The payment has been confirmed, the stock has been updated, and the order has been recorded.'
+    );
+}
+
+
+    public function clearOrder()
+    {
+        $this->currentOrder = [];
+    }
+
+    public function setCategory($category)
+    {
+        $this->category = $category;
+        $this->updateProducts();
+    }
+
+    public function addToOrder($productId)
+    {
+        $product = Product::find($productId);
+
+        if ($product) {
+            $existingProductKey = array_search($productId, array_column($this->currentOrder, 'id'));
+
+            if ($existingProductKey !== false) {
+                $this->currentOrder[$existingProductKey]['quantity']++;
+            } else {
+                $this->currentOrder[] = [
+                    'id' => $product->id,
+                    'productname' => $product->productname,
+                    'price' => $product->price,
+                    'photo' => $product->photo,
+                    'quantity' => 1
+                ];
+            }
+        }
+    }
+
+    public function incrementQuantity($index)
+    {
+        $this->currentOrder[$index]['quantity']++;
+    }
+
+    public function decrementQuantity($index)
+    {
+        if ($this->currentOrder[$index]['quantity'] > 1) {
+            $this->currentOrder[$index]['quantity']--;
+        } else {
+            unset($this->currentOrder[$index]);
+            $this->currentOrder = array_values($this->currentOrder);
+        }
+    }
+
+
+      private function updateProducts()
+{
+    $query = Product::query();
+
+    if ($this->category !== 'All items') {
+        $query->where('category', $this->category);
+    }
+
+    if (!empty($this->search)) {
+        $query->where('productname', 'like', '%' . $this->search . '%');
+    }
+
+    $this->products = $query->get();
+}
+
+
+public function updatedSearch()
+{
+    $this->updateProducts();
+}
+public function searchAndAdd()
+{
+    if (!empty($this->search)) {
+        $product = Product::where('product_id', 'like', '%' . $this->search . '%')->first();
+
+        if ($product) {
+            $this->addToOrder($product->id);
+            $this->search = '';
+        }
+    }
+}
+
+
+    public function calculateChange()
+    {
+        $change = $this->cashAmount - $this->total;
+        return $change >= 0 ? number_format($change, 2) : 0;
+    }
+
+public function render()
+{
+
+    $subtotal = collect($this->currentOrder)->sum(function ($item) {
+        return $item['price'] * $item['quantity'];
+    });
+
+
+    $this->total = $subtotal;
+
+    return view('livewire.staff.index', [
+        'subtotal' => $subtotal,
+        'total' => $this->total,
+    ]);
+}
+
+}

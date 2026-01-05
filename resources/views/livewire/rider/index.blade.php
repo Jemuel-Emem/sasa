@@ -6,9 +6,9 @@
             <div class="md:order-first">
               <h1 class="text-4xl font-semibold tracking-tighter text-gray-900 text-balance">
                 Our frozen food system ensures you enjoy the freshest,
-                <span class="text-gray-200">most flavorful meals with the ultimate convenience</span>
+                <span class="text-gray-700">most flavorful meals with the ultimate convenience</span>
               </h1>
-              <p class="mt-4 text-base font-medium text-gray-200">
+              <p class="mt-4 text-base font-medium text-black">
                 Our frozen food system is designed to lock in the freshness and flavor of every meal,
                 ensuring you enjoy quality and convenience with every bite. From farm to freezer,
                 we maintain the highest standards so that you can savor delicious, nutritious food any
@@ -21,7 +21,7 @@
                   <dt class="mt-4 font-medium text-gray-900">
                     Chicken
                   </dt>
-                  <dd class="mt-2 text-sm text-gray-200">
+                  <dd class="mt-2 text-sm text-black">
                     Dress Chicken offers premium, expertly prepared chicken that's ready to cook,
                     providing a hassle-free, gourmet dining experience right at home
                   </dd>
@@ -31,7 +31,7 @@
                   <dt class="mt-4 font-medium text-gray-900">
                    Meat
                   </dt>
-                  <dd class="mt-2 text-sm text-gray-200">
+                  <dd class="mt-2 text-sm text-black">
                     Expertly prepared cuts of meat that are ready to cook, delivering a hassle-free, gourmet dining experience right at home
                   </dd>
                 </div>

@@ -1,7 +1,7 @@
 <div class="p-12 h-screen">
     <div class="flex justify-end mb-4">
         <button wire:click="calculateTotalPrice">
-            <span class="text-right underline text-white">Order Summary</span>
+            <span class="text-right underline text-green-700">Order Summary</span>
         </button>
     </div>
 

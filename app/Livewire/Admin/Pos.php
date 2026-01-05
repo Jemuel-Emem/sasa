@@ -14,12 +14,17 @@ class Pos extends Component
     public $cashAmount;
     public $total, $change;
     public $reciept_modal = false;
+
+    public $search = '';
+
     public function mount()
     {
         $this->products = Product::all();
         $this->cashAmount = 0;
         $this->total = 0;
     }
+
+
 
     public function pay()
     {
@@ -144,14 +149,47 @@ class Pos extends Component
         }
     }
 
-    private function updateProducts()
-    {
-        if ($this->category === 'All items') {
-            $this->products = Product::all();
-        } else {
-            $this->products = Product::where('category', $this->category)->get();
+    // private function updateProducts()
+    // {
+    //     if ($this->category === 'All items') {
+    //         $this->products = Product::all();
+    //     } else {
+    //         $this->products = Product::where('category', $this->category)->get();
+    //     }
+    // }
+
+      private function updateProducts()
+{
+    $query = Product::query();
+
+    if ($this->category !== 'All items') {
+        $query->where('category', $this->category);
+    }
+
+    if (!empty($this->search)) {
+        $query->where('productname', 'like', '%' . $this->search . '%');
+    }
+
+    $this->products = $query->get();
+}
+
+
+public function updatedSearch()
+{
+    $this->updateProducts();
+}
+public function searchAndAdd()
+{
+    if (!empty($this->search)) {
+        $product = Product::where('product_id', 'like', '%' . $this->search . '%')->first();
+
+        if ($product) {
+            $this->addToOrder($product->id);
+            $this->search = '';
         }
     }
+}
+
 
     public function calculateChange()
     {

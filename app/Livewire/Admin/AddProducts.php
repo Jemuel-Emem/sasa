@@ -14,11 +14,12 @@ class AddProducts extends Component
 
     public $add_modal = false;
     public $edit_modal = false;
-    public $search, $productname, $price, $stocks, $category, $promos = false, $photo;
+    public $search,$product_id, $productname, $price, $stocks, $category, $promos = false, $photo;
     public $productIdToDelete;
     public $productIdToEdit;
 
     protected $rules = [
+        'product_id' => 'required|string|max:255',
         'productname' => 'required|string|max:255',
         'price' => 'required|numeric|min:0',
         'stocks' => 'required|integer|min:0',
@@ -31,7 +32,7 @@ class AddProducts extends Component
     {
         $search = '%' . $this->search . '%';
         return view('livewire.admin.add-products', [
-            'products' => Products::where('productname', 'like', $search)->paginate(10),
+            'products' => Products::where('product_id', 'like', $search)->paginate(10),
         ]);
     }
 
@@ -42,6 +43,7 @@ class AddProducts extends Component
         $photoPath = $this->photo ? $this->photo->store('photos', 'public') : null;
 
         Products::create([
+             'product_id' => $this->product_id,
             'productname' => $this->productname,
             'price' => $this->price,
             'category' => $this->category,
@@ -50,7 +52,7 @@ class AddProducts extends Component
             'photo' => $photoPath,
         ]);
 
-        $this->reset(['productname', 'price', 'category', 'stocks', 'promos', 'photo', 'add_modal']);
+        $this->reset(['productname', 'price', 'category', 'stocks', 'promos', 'photo', 'add_modal', 'product_id']);
         $this->notification()->success(
             $title = 'Product saved!',
             $description = 'The product was added successfully'
@@ -104,6 +106,7 @@ class AddProducts extends Component
 
         if ($product) {
             $this->productIdToEdit = $product->id;
+               $this->product_id = $product->product_id;
             $this->productname = $product->productname;
             $this->price = $product->price;
             $this->category = $product->category;
@@ -129,6 +132,7 @@ class AddProducts extends Component
             $photoPath = $this->photo ? $this->photo->store('photos', 'public') : $product->photo;
 
             $product->update([
+                        'product_id' => $this->product_id,
                 'productname' => $this->productname,
                 'price' => $this->price,
                 'category' => $this->category,
@@ -137,7 +141,7 @@ class AddProducts extends Component
                 'photo' => $photoPath,
             ]);
 
-            $this->reset(['productname', 'price', 'stocks', 'category', 'promos', 'edit_modal']);
+            $this->reset(['product_id','productname', 'price', 'stocks', 'category', 'promos', 'edit_modal']);
             $this->notification()->success(
                 $title = 'Product updated!',
                 $description = 'The product was updated successfully'

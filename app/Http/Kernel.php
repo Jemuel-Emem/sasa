@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'admin' => \App\Http\Middleware\Admin::class,
         'rider' => \App\Http\Middleware\rider::class,
         'user' => \App\Http\Middleware\user::class,
+        'staff' => \App\Http\Middleware\staff::class,
     ];
 }

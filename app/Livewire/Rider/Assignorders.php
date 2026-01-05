@@ -51,12 +51,14 @@ class Assignorders extends Component
     {
         $ch = curl_init();
 
-        $parameters = array(
-            'apikey' => '046125f45f4f187e838905df98273c4e',
-            'number' => $phoneNumber,
-            'message' => "Your order of Php {$totalOrder} has been confirmed. Thank you for shopping with us!",
-            'sendername' => 'KaisFrozen'
-        );
+ $parameters = array(
+    'apikey' => '046125f45f4f187e838905df98273c4e',
+    'number' => $phoneNumber,
+    'message' => "ITRACK: Your order of Php {$totalOrder} has been confirmed. Thank you for shopping with us!",
+    'sendername' => 'KaisFrozen'
+);
+
+
 
         curl_setopt($ch, CURLOPT_URL, 'https://semaphore.co/api/v4/messages');
         curl_setopt($ch, CURLOPT_POST, 1);

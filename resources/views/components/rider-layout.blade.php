@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Kai's Frozen Store</title>
+    <title>Itrack</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -29,15 +29,15 @@
 
 </head>
 
-<body class="font-sans antialiased   bg-no-repeat bg-fuchsia-700">
+<body class="font-sans antialiased   bg-no-repeat ">
     <x-notifications position="top-right" />
     <x-dialog z-index="z-50" blur="md" align="center" />
-    <nav class="bg-bermuda border-gray-200 dark:bg-gray-900 ">
+    <nav class="bg-green-700 border-gray-200 dark:bg-gray-900 ">
 
         <div class=" flex flex-wrap items-center justify-between mx-auto p-4">
           <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="{{ asset('images/steak.png') }}" alt="Violation Photo" class="w-12 h-12 ">
-            <label for="" class="font-black text-white text-2xl">Kai's Frozen Store</label>
+            <img src="{{ asset('images/snowflake.png') }}" alt="Violation Photo" class="w-12 h-12 ">
+            <label for="" class="font-black text-white text-2xl">Itrack </label>
           </a>
           <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-default" aria-expanded="false">
               <span class="sr-only">Open main menu</span>

@@ -21,7 +21,7 @@
                         <td class="border border-gray-300 px-4 text-center">{{ $product->stocks }}</td>
                         <td class="border border-gray-300 px-4 py-2 text-center">
                             <button wire:click="openStockModal({{ $product->id }})"
-                                class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">
+                                class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded">
                                 Add Stock
                             </button>
                         </td>

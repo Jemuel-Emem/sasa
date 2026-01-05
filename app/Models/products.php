@@ -9,6 +9,7 @@ class products extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'product_id',
         'productname',
         'stocks',
         'category',

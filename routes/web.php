@@ -27,9 +27,14 @@ Route::middleware([
            if (auth()->user()->role == 1) {
             return redirect()->route('admin-dashboard');
            }
-           if (auth()->user()->role == 2) {
+           else if (auth()->user()->role == 2) {
             return redirect()->route('rider-dashboard');
            }
+            else  if (auth()->user()->role == 3) {
+            return redirect()->route('staff-dashboard');
+           }
+
+
            else{
             return redirect()->route('user-dashboard');
            }
@@ -70,6 +75,25 @@ Route::middleware([
         Route::get('/inventory', function(){
             return view('admin.inventory');
         })->name('inventory');
+
+     });
+
+        Route::prefix('staff')->middleware('staff')->group(function(){
+        Route::get('/staff', function(){
+            return view('staff.index');
+        })->name('staff-dashboard');
+
+            Route::get('/staff.inventory', function(){
+            return view('staff.inventory');
+        })->name('staff.inventory');
+
+            Route::get('/staff.orders', function(){
+            return view('staff.orders');
+        })->name('staff.orders');
+
+           Route::get('/staff.assignorders', function(){
+            return view('staff.assignorders');
+        })->name('staff.assignorders');
 
      });
 

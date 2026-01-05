@@ -49,5 +49,16 @@ class DatabaseSeeder extends Seeder
         'password' => bcrypt('password'),
            'role' => 0,
         ]);
+
+
+       User::create([
+            'name' => 'staff',
+            'contactnumber' => 'baras',
+            'address' => 'baras',
+            'platenumber' => '122121',
+           'email' => 'staff@gmail.com',
+        'password' => bcrypt('password'),
+           'role' => 3,
+        ]);
     }
 }
